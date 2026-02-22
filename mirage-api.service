@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn instance to serve Mirage API (FastAPI)
+After=network.target
+After=mosquitto.service
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/mirage/backend
+# Usamos el binario de uvicorn dentro del entorno virtual
+ExecStart=/home/ubuntu/mirage/backend/venv/bin/uvicorn main:app --host 127.0.0.1 --port 5000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
